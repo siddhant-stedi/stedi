@@ -1,0 +1,5 @@
+{
+  "_note": "Exact payer names only. Payers owned by a rival clearinghouse route through that rival no matter what (Stedi's own blog: all UnitedHealthcare traffic goes through Optum).",
+  "owned_by_rival_clearinghouse": ["UnitedHealthcare", "UnitedHealthcare Community Plan of Pennsylvania", "Unitedhealthcare Community Plan New Mexico Medicaid", "Optum Managed Medicaid Service", "INTotal Health"],
+  "competitors_and_partners_not_payers": ["Availity", "Optum", "Change Healthcare", "Waystar", "TriZetto", "Office Ally", "Claim.MD", "Experian Health", "Inovalon", "Zelis", "Cotiviti"]
+}

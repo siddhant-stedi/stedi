@@ -1,0 +1,21 @@
+{
+ "payers": 3517,
+ "claims": 3045,
+ "eligibility": 1162,
+ "claim_status": 581,
+ "era": 2370,
+ "claims_no_status": 2557,
+ "claims_no_elig": 2136,
+ "claims_no_either": 2131,
+ "by_program_no_status": {
+  "COMMERCIAL": 621,
+  "COMMERCIAL/OTHER": 1437,
+  "MEDICARE": 308,
+  "MEDICAID": 166,
+  "WORKERS_COMPENSATION": 119,
+  "AUTOMOBILE_MEDICAL": 15,
+  "MEDICARE_ADVANTAGE": 3,
+  "TRICARE": 2,
+  "VETERANS_AFFAIRS": 1
+ }
+}

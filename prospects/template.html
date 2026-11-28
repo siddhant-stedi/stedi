@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: letter landscape; margin: 0.3in; }
+body { font-family: -apple-system, Helvetica, Arial, sans-serif; color:#14161A; font-size:5.7pt; margin:0; }
+.pg1 { page-break-after: always; font-size:8.6pt; line-height:1.35; }
+.pg1 h1 { font-size:20pt; margin:0 0 4px; letter-spacing:-.01em; }
+.kicker { font-size:8pt; color:#666; margin:0 0 12px; }
+.test { font-size:11.5pt; margin:0 0 14px; color:#333; } .test b { color:#14161A; }
+.cols { display:flex; gap:18px; } .col { flex:1; }
+h2 { font-size:9pt; text-transform:uppercase; letter-spacing:.06em; color:#555; border-bottom:1.2px solid #14161A; padding-bottom:2px; margin:0 0 6px; }
+.why p { margin:0 0 7px; } .why b { display:block; }
+.score td { padding:2px 4px; font-size:8.2pt; border-bottom:0.5px solid #ddd; } .score td.p { text-align:right; font-weight:700; width:34px; }
+.funnel { display:flex; gap:6px; margin:4px 0 10px; } .funnel div { flex:1; background:#EEF1F4; padding:6px; text-align:center; font-size:7.6pt; color:#444; } .funnel b { display:block; font-size:13pt; color:#14161A; }
+.week p { margin:0 0 5px; }
+h1.l { font-size:12.5pt; margin:0 0 2px; } .sub { font-size:7.8pt; color:#444; margin:0 0 4px; }
+table.list { width:100%; border-collapse:collapse; table-layout:fixed; }
+.list th { text-align:left; font-size:6.6pt; text-transform:uppercase; letter-spacing:.04em; color:#555; border-bottom:1.2px solid #14161A; padding:2px 4px; }
+.list td { vertical-align:top; padding:1px 4px; border-bottom:0.5px solid #ddd; line-height:1.1; }
+tr.g td { background:#EEF1F4; font-weight:700; font-size:7.2pt; padding:2.5px 4px; border-bottom:none; }
+.n { color:#888; } .m { color:#555; } .q { font-style:italic; } .s { text-align:center; font-weight:700; }
+.st { color:#14161A; font-weight:600; } .w { color:#2b6; }
+.foot { margin-top:4px; font-size:6.6pt; color:#444; }
+</style></head><body>
+<div class="pg1">
+<h1>A claim you can send but can't check gets chased by phone.</h1>
+<p class="kicker">Siddhant Tiwary · siddhanttiwary.com · Application to Stedi: Payer Strategy &amp; Operations · Nov 2026</p>
+<p class="test">So the question that picks Stedi's next payer routes: <b>Stedi already takes this payer's claims. Which real-time checks are missing, and how many members sit behind it?</b></p>
+<div class="cols">
+<div class="col why"><h2>Why that test works</h2>
+<p><b>1. The gap is where the cost is.</b>CAQH's 2024 Index prices a manual medical claim status inquiry at $18.18 vs $3.68 electronic, and eligibility at $12.95 vs $2.04. A phone status call takes provider staff 25 minutes, the longest task CAQH measures.</p>
+<p><b>2. Both sides save, so payers say yes.</b>The plan's own cost drops $4.34 for every status inquiry and every eligibility check that moves off the phone. A direct route is a cost cut for the payer, not a favor.</p>
+<p><b>3. A route is a fixed cost every customer shares.</b>One connection closes the gap for all of Stedi's customers at once, so build where members, and therefore claims, are densest.</p>
+<p><b>4. The door is often already open.</b>If the payer already offers 276/277 or 270/271 to someone (its portal, a companion guide, a sister plan Stedi supports), the work is trading-partner setup, not asking a payer to build.</p>
+</div>
+<div class="col"><h2>The scoring model (out of 100)</h2>
+<table class="score">
+<tr><td>Members: 1M+ 25, 250K+ 18, 50K+ 10</td><td class="p">25</td></tr>
+<tr><td>Gap on Stedi's network: claim status 20, eligibility 10</td><td class="p">30</td></tr>
+<tr><td>Payer already offers the missing check electronically</td><td class="p">15</td></tr>
+<tr><td>Program: Medicaid or Medicare Advantage 10, Medicare 6</td><td class="p">10</td></tr>
+<tr><td>Sister plan in the same group already supported</td><td class="p">10</td></tr>
+<tr><td>Why now: new contract, system migration, outage</td><td class="p">5</td></tr>
+<tr><td>Public EDI or trading-partner contact</td><td class="p">5</td></tr>
+</table>
+<p style="font-size:7.6pt;color:#555;margin:4px 0 10px">Excluded: payers owned by a rival clearinghouse (UnitedHealthcare via Optum), and payers that offer no electronic version to anyone.</p>
+<h2>How I found them</h2>
+<div class="funnel"><div><b>{{PAYERS}}</b>payer pages read on Stedi's public network</div><div><b>{{NOSTATUS}}</b>take claims but no real-time claim status</div><div><b>{{N}}</b>biggest gaps, verified, next page</div></div>
+</div>
+<div class="col week"><h2>What I'd do in week one</h2>
+<p><b>Mon:</b> pull 90 days of claim volume by payer ID and re-rank this list on Stedi's real traffic instead of member counts.</p>
+<p><b>Tue:</b> for the top 10, find the 276/277 and 270/271 companion guides and the EDI contact, and log what each payer needs for a trading-partner setup.</p>
+<p><b>Wed–Thu:</b> open the {{TOPA}} tier-A conversations, leading with the payer's own call-center savings.</p>
+<p><b>Fri:</b> ship a small internal tool that flags any payer where claims flow but status is missing, so this list rebuilds itself every week.</p>
+<p style="margin-top:10px;color:#444">Model, data and sources: github.com/siddhanttiwary25-eng/stedi-prospects. Rerunning it takes one command.</p>
+</div>
+</div>
+</div>
+<h1 class="l">{{N}} payers where Stedi sends claims but can't check status</h1>
+<p class="sub">Ranked by the model on page 1. Gaps come from each payer's page on stedi.com/healthcare/network (read 2026-11-28); members and payer evidence are sourced in the repo. Notes are written as a Stedi associate.</p>
+<table class="list"><colgroup><col style="width:2.3%"><col style="width:12%"><col style="width:15%"><col style="width:30%"><col style="width:36%"><col style="width:4.7%"></colgroup>
+<tr><th>#</th><th>Person</th><th>Payer · members</th><th>Gap on Stedi · the open door</th><th>First note I'd send</th><th>Fit</th></tr>
+{{ROWS}}
+</table>
+<p class="foot">A = 75+, B = 60–74. Network snapshot is public data and may lag Stedi's internal routes. Nothing here has been sent to anyone.</p>
+</body></html>
