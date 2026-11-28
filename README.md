@@ -1,4 +1,4 @@
-# stedi-prospects
+# stedi
 
 Which payer routes should [Stedi](https://www.stedi.com) build next? A small, rerunnable model built for my application to Stedi's Payer Strategy & Operations team (Siddhant Tiwary, [siddhanttiwary.com](https://siddhanttiwary.com)).
 
